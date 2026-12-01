@@ -39,13 +39,59 @@ internal class Program
     }
 
     private static string GetResult1(List<string> inputCol)
-    {   
-        return "";
+    {
+        Dictionary<long, Histogram> dict = new();
+        foreach (string line in inputCol)
+        {
+            long number = long.Parse(line);
+            if (!dict.ContainsKey(number))
+                dict.Add(number, new Histogram(number,0));
+
+            dict[number].Count++;
+        }
+        List<Histogram> histo = dict.Values.ToList();
+        histo.Sort((x, y) => y.Count.CompareTo(x.Count));
+
+        long retVal = 1;
+        foreach (Histogram h in histo.Take(3))
+        {
+            retVal *= h.Value;
+        }
+
+        return retVal.ToString();
     }
     private static string GetResult2(List<string> inputCol)
     {
-        return "";
+        Dictionary<long, Histogram> dict = new();
+        foreach (string line in inputCol)
+        {
+            long number = long.Parse(line);
+            if (!dict.ContainsKey(number))
+                dict.Add(number, new Histogram(number, 0));
+
+            dict[number].Count++;
+        }
+        List<Histogram> histo = dict.Values.ToList();
+        histo.Sort((x, y) => x.Count.CompareTo(y.Count));
+
+        long retVal = 1;
+        foreach (Histogram h in histo.Take(3))
+        {
+            retVal *= h.Value;
+        }
+
+        return retVal.ToString();
     }
 }
 
+public class Histogram
+{
+    public long Value { get; set; }
+    public long Count { get; set; }
 
+    public Histogram(long value = 0, long count = 0)
+    {
+        Value = value;
+        Count = count;
+    }
+}
