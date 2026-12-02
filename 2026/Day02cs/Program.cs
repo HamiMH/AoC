@@ -38,13 +38,58 @@ internal class Program
         Console.WriteLine("Time was: " + sw.ElapsedMilliseconds + " ms.");
     }
 
+    private static Dictionary<char, long> cols = new Dictionary<char, long>()
+    { { 'r',0},{ 'o',1},{ 'y',2},{ 'g',3},{ 'b',4},{ 'v',5}, };
+
+
+
     private static string GetResult1(List<string> inputCol)
     {   
-        return "";
+        long currPos = 0;
+        long n=cols.Count;
+        long retVal = 0;
+        foreach (char c in inputCol[0])
+        {
+            long nextPos = cols[c];
+            if(nextPos <= currPos)
+                nextPos += n;
+            retVal += nextPos - currPos;
+            currPos = nextPos % n;
+        }
+
+        return retVal.ToString();
     }
     private static string GetResult2(List<string> inputCol)
     {
-        return "";
+        long n = cols.Count;
+        string line = inputCol[0];
+        Dictionary<long, long> hist = new();
+        foreach (char c in inputCol[0])
+        {
+            long val = cols[c];
+            if (!hist.ContainsKey(val))
+                hist.Add(val, 0);
+            hist[val]++;
+        }
+        long retVal = 0;
+        long lastExist = 0;
+
+        long[] arr = { 0, 5, 4, 3, 2, 1 };
+        foreach(long i in arr)
+        {
+            if (!hist.ContainsKey(i))
+                continue;
+            if (lastExist == i)
+                retVal += 6;
+            else if (i >lastExist )
+                retVal += (i - lastExist);
+            else
+                retVal += n - (lastExist - i);
+            lastExist = i;
+
+            retVal += (hist[i] - 1)*n;
+        }
+        return retVal.ToString();
     }
 }
 
