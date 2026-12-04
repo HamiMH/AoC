@@ -3,4 +3,5 @@
   <Project Path="Day02cs/Day02cs.csproj" />
   <Project Path="Day03cs/Day03cs.csproj" />
   <Project Path="Day04cs/Day04cs.csproj" />
+  <Project Path="Day05cs/Day05cs.csproj" Id="6210b7e9-1336-4f6f-8325-852286072391" />
 </Solution>
