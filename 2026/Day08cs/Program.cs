@@ -9,7 +9,6 @@ internal class Program
     {
         List<string> inputCol = new List<string>();
         string inp = Console.ReadLine();
-        //while ((lineIn1 = Console.ReadLine()) != null)
         using (StreamReader file = new StreamReader("..\\..\\..\\" + inp + ".txt"))
         {
             string? ln;
@@ -109,7 +108,4 @@ internal class Program
         }
         throw new NotImplementedException();
     }
-
 }
-
-
