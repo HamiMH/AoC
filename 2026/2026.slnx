@@ -11,6 +11,7 @@
   <Project Path="Day09cs-2/Day09cs-2.csproj" Id="806d1da9-ffd2-4679-a15b-2762f8ac4b3a" />
   <Project Path="Day09cs/Day09cs.csproj" Id="e915ecc2-6d20-423f-9e3e-15ecb405daf1" />
   <Project Path="Day10cs/Day10cs.csproj" Id="25812bb7-08c1-4f7e-9fed-5546080ac72a" />
+  <Project Path="Day10cs_2/Day10cs_2.csproj" Id="3d5055b7-1742-4aac-b37c-20cca03e9e86" />
   <Project Path="Day11cs/Day11cs.csproj" Id="29fc37b3-e061-43c0-95a8-7a62797dccd6" />
   <Project Path="Day12cs/Day12cs.csproj" Id="66de4e49-24ca-4f74-9c7a-9d79d881a1b1" />
 </Solution>
