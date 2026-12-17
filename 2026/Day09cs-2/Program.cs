@@ -1,5 +1,4 @@
 ﻿using System.Diagnostics;
-using static Day09cs_2.Program;
 
 namespace Day09cs_2;
 
